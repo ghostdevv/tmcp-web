@@ -10,18 +10,18 @@
 		"test": "vitest"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-pool-workers": "^0.10.3",
-		"@modelcontextprotocol/inspector": "^0.17.2",
-		"@tmcp/adapter-zod": "^0.1.6",
-		"@tmcp/session-manager-durable-objects": "^0.2.1",
-		"@tmcp/transport-http": "^0.8.0",
-		"@tmcp/transport-in-memory": "^0.0.2",
-		"@types/node": "^24.9.2",
-		"tmcp": "^1.16.0",
+		"@cloudflare/vitest-pool-workers": "^0.12.6",
+		"@modelcontextprotocol/inspector": "^0.18.0",
+		"@tmcp/adapter-zod": "^0.1.7",
+		"@tmcp/session-manager-durable-objects": "^0.2.2",
+		"@tmcp/transport-http": "^0.8.3",
+		"@tmcp/transport-in-memory": "^0.0.5",
+		"@types/node": "^25.0.10",
+		"tmcp": "^1.19.0",
 		"typescript": "^5.9.3",
 		"vitest": "^3.2.4",
-		"wrangler": "^4.45.2",
-		"zod": "^4.1.12"
+		"wrangler": "^4.60.0",
+		"zod": "^4.3.6"
 	},
 	"packageManager": "pnpm@10.16.1"
 }

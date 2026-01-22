@@ -97,7 +97,7 @@ describe('wikipedia', () => {
 		expect(result.isError).toBeFalsy();
 		expect(result.content?.at(0)).toMatchObject({
 			type: 'text',
-			text: expect.stringContaining('The British Rail Class 444 Desiro is'),
+			text: expect.stringContaining('The British Rail Class 444 Desiro'),
 		});
 	});
 });
