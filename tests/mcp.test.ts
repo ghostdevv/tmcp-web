@@ -59,45 +59,45 @@ describe('fetch', () => {
 	});
 });
 
-describe('wikipedia', () => {
-	beforeAll(() => {
-		fetchMock.enableNetConnect();
-	});
+// describe('wikipedia', () => {
+// 	beforeAll(() => {
+// 		fetchMock.enableNetConnect();
+// 	});
 
-	afterAll(() => {
-		fetchMock.disableNetConnect();
-	});
+// 	afterAll(() => {
+// 		fetchMock.disableNetConnect();
+// 	});
 
-	it('searches wikipedia', async () => {
-		using mcp = await useMCP();
+// 	it('searches wikipedia', async () => {
+// 		using mcp = await useMCP();
 
-		const result = await mcp.session.callTool('search-wikipedia', {
-			query: 'British Rail Class 444',
-		});
+// 		const result = await mcp.session.callTool('search-wikipedia', {
+// 			query: 'British Rail Class 444',
+// 		});
 
-		expect(result.isError).toBeFalsy();
-		expect(result.content?.length).toBeGreaterThan(1);
-		expect(result.content).toContainEqual({
-			text: expect.stringContaining('Class 444'),
-			type: 'text',
-		});
-		expect(result.content).toContainEqual({
-			text: expect.stringContaining(`page id: \`1487548\``),
-			type: 'text',
-		});
-	});
+// 		expect(result.isError).toBeFalsy();
+// 		expect(result.content?.length).toBeGreaterThan(1);
+// 		expect(result.content).toContainEqual({
+// 			text: expect.stringContaining('Class 444'),
+// 			type: 'text',
+// 		});
+// 		expect(result.content).toContainEqual({
+// 			text: expect.stringContaining(`page id: \`1487548\``),
+// 			type: 'text',
+// 		});
+// 	});
 
-	it('fetches page', async () => {
-		using mcp = await useMCP();
+// 	it('fetches page', async () => {
+// 		using mcp = await useMCP();
 
-		const result = await mcp.session.callTool('fetch-wikipedia-page', {
-			id: 1487548,
-		});
+// 		const result = await mcp.session.callTool('fetch-wikipedia-page', {
+// 			id: 1487548,
+// 		});
 
-		expect(result.isError).toBeFalsy();
-		expect(result.content?.at(0)).toMatchObject({
-			type: 'text',
-			text: expect.stringContaining('The British Rail Class 444 Desiro'),
-		});
-	});
-});
+// 		expect(result.isError).toBeFalsy();
+// 		expect(result.content?.at(0)).toMatchObject({
+// 			type: 'text',
+// 			text: expect.stringContaining('The British Rail Class 444 Desiro'),
+// 		});
+// 	});
+// });

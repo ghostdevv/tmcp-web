@@ -86,56 +86,56 @@ server.tool(
 	},
 );
 
-server.tool(
-	{
-		name: 'search-wikipedia',
-		description:
-			'Search Wikipedia for relevant document names and summaries, which can be used to fetch the full document',
-		schema: z.object({
-			query: z.string().describe('The query to search for'),
-		}),
-	},
-	async ({ query }) => {
-		try {
-			const results = await searchWikipedia(query);
+// server.tool(
+// 	{
+// 		name: 'search-wikipedia',
+// 		description:
+// 			'Search Wikipedia for relevant document names and summaries, which can be used to fetch the full document',
+// 		schema: z.object({
+// 			query: z.string().describe('The query to search for'),
+// 		}),
+// 	},
+// 	async ({ query }) => {
+// 		try {
+// 			const results = await searchWikipedia(query);
 
-			return {
-				content: results.map((result) => ({
-					type: 'text',
-					text: `# ${result.title}\n\npage id: \`${result.pageId}\`\n\n## Snippet\n\n${result.snippet.trim()}`,
-				})),
-			};
-		} catch (e) {
-			console.error(e);
-			return {
-				isError: true,
-				content: [{ type: 'text', text: 'failed to fetch' }],
-			};
-		}
-	},
-);
+// 			return {
+// 				content: results.map((result) => ({
+// 					type: 'text',
+// 					text: `# ${result.title}\n\npage id: \`${result.pageId}\`\n\n## Snippet\n\n${result.snippet.trim()}`,
+// 				})),
+// 			};
+// 		} catch (e) {
+// 			console.error(e);
+// 			return {
+// 				isError: true,
+// 				content: [{ type: 'text', text: 'failed to fetch' }],
+// 			};
+// 		}
+// 	},
+// );
 
-server.tool(
-	{
-		name: 'fetch-wikipedia-page',
-		description: 'Fetch a Wikipedia page by its ID',
-		schema: z.object({
-			id: z.number().describe('The ID of the Wikipedia page'),
-		}),
-	},
-	async ({ id }) => {
-		try {
-			const page = await fetchWikipediaPage(id);
+// server.tool(
+// 	{
+// 		name: 'fetch-wikipedia-page',
+// 		description: 'Fetch a Wikipedia page by its ID',
+// 		schema: z.object({
+// 			id: z.number().describe('The ID of the Wikipedia page'),
+// 		}),
+// 	},
+// 	async ({ id }) => {
+// 		try {
+// 			const page = await fetchWikipediaPage(id);
 
-			return {
-				content: [{ type: 'text', text: page.content }],
-			};
-		} catch (e) {
-			console.error(e);
-			return {
-				isError: true,
-				content: [{ type: 'text', text: 'failed to fetch' }],
-			};
-		}
-	},
-);
+// 			return {
+// 				content: [{ type: 'text', text: page.content }],
+// 			};
+// 		} catch (e) {
+// 			console.error(e);
+// 			return {
+// 				isError: true,
+// 				content: [{ type: 'text', text: 'failed to fetch' }],
+// 			};
+// 		}
+// 	},
+// );
